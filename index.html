@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eid Salami 🎉</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      animation: fadeIn 1s ease;
+    }
+
+    p {
+      margin-bottom: 20px;
+      color: #ccc;
+      animation: fadeIn 2s ease;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      animation: popUp 1.5s ease;
+    }
+
+    img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 15px;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    img:hover {
+      transform: scale(1.03);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #00c6ff, #0072ff);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes popUp {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>🌙 Eid Mubarak 🎉</h1>
+<p>Salami from <b>MD. Abdulla Sarder</b> 💸</p>
+
+<div class="card">
+  <img src="salami.png" alt="Eid Salami">
+
+  <a href="salami.png" download>
+    <button>Download Your Salami 💰</button>
+  </a>
+</div>
+
+<script>
+  const colors = ["#ff4d4d","#ffd700","#00ffcc","#ff66ff","#66ff66"];
+
+  for(let i=0; i<50; i++){
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (Math.random()*3+2)+"s";
+    c.style.opacity = Math.random();
+    document.body.appendChild(c);
+  }
+</script>
+
+</body>
+</html>
